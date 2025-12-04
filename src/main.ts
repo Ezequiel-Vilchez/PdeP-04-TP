@@ -8,7 +8,7 @@ import { input, close } from "./lib/input";
 import fs from 'fs/promises';
 import path from 'path';
 
-// ============== TIPOS Y INTERFACES ==============
+// ------------------- TIPOS Y INTERFACES -------------------
 
 interface TareaJSON {
     titulo: string;
@@ -25,11 +25,11 @@ interface EstadoApp {
     continuar: boolean;
 }
 
-// ============== CONSTANTES ==============
+// ------------------- CONSTANTES -------------------
 
 const filePath = path.join(__dirname, '../src/tasks.json');
 
-// ============== FUNCIONES DE PERSISTENCIA ==============
+// ------------------- FUNCIONES DE PERSISTENCIA -------------------
 
 const cargarTareasDesdeArchivo = async (): Promise<Tarea[]> => {
     try {
@@ -96,7 +96,7 @@ const guardarTareasEnArchivo = async (lista: ToDoList): Promise<void> => {
     }
 };
 
-// ============== FUNCIONES DE UI (MENÚS) ==============
+// ------------------- FUNCIONES DEl MENU -------------------
 
 const menuPrincipal = (): void => {
     console.log('-------- Menú de Opciones --------\n');
@@ -120,7 +120,7 @@ const tareasAVer = (): void => {
     console.log('Ingrese una opción.\n');
 };
 
-// ============== FUNCIONES DE PRESENTACIÓN ==============
+// ------------------- FUNCIONES DE PRESENTACIÓN -------------------
 
 const mostrarTareas = (tareas: Tarea[]): void => {
     if (tareas.length === 0) {
@@ -159,7 +159,7 @@ const mostrarDetallesDeTarea = (tarea: Tarea): void => {
     console.log('\n--------------------------------------------------------------------\n');
 };
 
-// ============== FUNCIONES DE VALIDACIÓN DE ENTRADA ==============
+// ------------------- FUNCIONES DE VALIDACIÓN DE ENTRADA -------------------
 
 const solicitarTitulo = async (): Promise<string> => {
     let valido = false;
@@ -319,7 +319,6 @@ const solicitarFecha = async (mensaje: string): Promise<Date> => {
     return fecha!;
 };
 
-// ============== FUNCIONES DE LÓGICA DE NEGOCIO ==============
 
 const crearNuevaTarea = async (): Promise<Tarea> => {
     const titulo = await solicitarTitulo();
@@ -345,7 +344,7 @@ const buscarTareas = (lista: ToDoList, termino: string): Tarea[] =>
         tarea.descripcion.toLowerCase().includes(termino.toLowerCase())
     );
 
-// ============== MENÚ DE OPCIONES ==============
+// ------------------- MENÚ DE OPCIONES -------------------
 
 const manejarMostrarTareas = async (estado: EstadoApp): Promise<EstadoApp> => {
     if (estado.lista.length === 0) {
@@ -511,7 +510,7 @@ const manejarBuscarTareas = async (estado: EstadoApp): Promise<EstadoApp> => {
     return estado;
 };
 
-// ============== FUNCIÓN PRINCIPAL ==============
+// ------------------- FUNCIÓN PRINCIPAL -------------------
 
 const main = async (): Promise<void> => {
     console.clear();
